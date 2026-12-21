@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample City Clinic — Trusted Care, 24/7 Emergency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F8F9;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF2F4;
+      --border: #D5DFE4;
+      --text: #14232B;
+      --text-muted: #475A63;
+      --primary: #0B6E69;
+      --primary-hover: #085652;
+      --primary-contrast: #FFFFFF;
+      --secondary-bg: #E6F2F1;
+      --secondary-text: #0B5652;
+      --success: #15803D;
+      --success-bg: #F0FDF4;
+      --warning: #92400E;
+      --warning-bg: #FFFBEB;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --danger-contrast: #FFFFFF;
+      --shadow: 0 1px 3px rgba(20, 35, 43, 0.06), 0 8px 24px rgba(20, 35, 43, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D1519;
+      --surface: #152128;
+      --surface-alt: #1C2C35;
+      --border: #283A45;
+      --text: #EBF2F5;
+      --text-muted: #A1B5C0;
+      --primary: #4FD1C5;
+      --primary-hover: #6EE7DD;
+      --primary-contrast: #081C1B;
+      --secondary-bg: #163331;
+      --secondary-text: #9AE6DF;
+      --success: #4ADE80;
+      --success-bg: #10261A;
+      --warning: #FBBF24;
+      --warning-bg: #2A200E;
+      --danger: #F87171;
+      --danger-bg: #2B1416;
+      --danger-contrast: #2B0808;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      margin: 0 0 0.5rem;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Emergency utility bar */
+    .emergency-bar {
+      background: var(--danger-bg);
+      border-bottom: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
+      font-size: 0.875rem;
+      color: var(--danger);
+      padding: 8px 0;
+    }
+    .emergency-bar .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .emergency-bar a {
+      color: var(--danger);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-contrast);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a:hover { background: var(--secondary-bg); color: var(--secondary-text); }
+
+    .theme-toggle {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .theme-toggle:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .btn-primary { background: var(--primary); color: var(--primary-contrast); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--danger);
+      color: var(--danger-contrast);
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 48px;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+      margin-bottom: 14px;
+    }
+    .hero p.lead {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin: 0 0 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 16px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9375rem;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-label { color: var(--text-muted); }
+    .info-val { font-weight: 600; text-align: right; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-head p { margin: 4px 0 0; color: var(--text-muted); }
+
+    /* Filter chips */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .chip {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-contrast);
+    }
+
+    /* Doctor grid */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .doc-dept {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--success-bg); color: var(--success); }
+    .badge-warn { background: var(--warning-bg); color: var(--warning); }
+    .badge-full { background: var(--danger-bg); color: var(--danger); }
+
+    .doc-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.875rem;
+      background: var(--surface-alt);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+    }
+    .doc-meta span { color: var(--text-muted); display: block; font-size: 0.75rem; }
+    .doc-card .btn { margin-top: auto; width: 100%; }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .empty-state p { color: var(--text-muted); margin: 6px 0 18px; }
+
+    /* Appointment form */
+    .form-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      max-width: 780px;
+    }
+    .notice-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .notice-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error textarea {
+      border-color: var(--danger);
+    }
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: none;
+    }
+    .field.has-error .error-msg { display: block; }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .helper-note {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive breakpoints: 768px & 1440px */
+    @media (min-width: 680px) {
+      .container { padding: 0 24px; }
+      .doc-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .field-full { grid-column: 1 / -1; }
+      .form-shell { padding: 32px; }
+    }
+    @media (min-width: 960px) {
+      .hero { padding: 64px 0; }
+      .hero-grid { grid-template-columns: 1.35fr 1fr; gap: 48px; }
+      .doc-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="emergency-bar">
+    <div class="container">
+      <span><strong>24/7 Emergency Care:</strong> Immediate assistance every day</span>
+      <a href="tel:0000000000">Call 00000 00000</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-icon" aria-hidden="true">+</span>
+        <span>Sample City Clinic</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#book">Book</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch colour theme">Dark mode</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">12 years of trusted care &bull; 5 departments</span>
+          <h1>Compassionate healthcare for you and your family.</h1>
+          <p class="lead">
+            Sample City Clinic offers general medicine, child care, skin care, heart care, and dental care—both in person and online.
+          </p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-primary">Book an Appointment</a>
+            <a href="#doctors" class="btn btn-secondary">View Doctors</a>
+          </div>
+        </div>
+        <aside class="info-card" aria-label="Clinic hours and details">
+          <div class="info-row">
+            <span class="info-label">OPD Hours</span>
+            <span class="info-val">Mon–Sat, 9 AM – 8 PM</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Emergency Care</span>
+            <span class="info-val" style="color: var(--danger);">24 Hours, Every Day</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Consultations</span>
+            <span class="info-val">In-person &amp; Online</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Parking</span>
+            <span class="info-val">Available behind the building</span>
+          </div>
+          <a href="tel:0000000000" class="btn btn-danger">Emergency: 00000 00000</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section id="doctors">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Our Doctors</h2>
+            <p>Filter by department or availability to find the right specialist.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="simulateEmptyBtn">Toggle "No doctors available"</button>
+        </div>
+
+        <div class="filters" id="deptFilters" role="group" aria-label="Filter by department"></div>
+        <div class="doc-grid" id="doctorGrid"></div>
+      </div>
+    </section>
+
+    <!-- APPOINTMENT FORM -->
+    <section id="book">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Book an Appointment</h2>
+            <p>Takes less than a minute. No payment required upfront.</p>
+          </div>
+        </div>
+
+        <div class="form-shell">
+          <div class="notice-danger">
+            This form is not for emergencies. For urgent care, call <strong>00000 00000</strong> immediately.
+          </div>
+
+          <div class="notice-success" id="successBanner" hidden role="status" aria-live="polite"></div>
+
+          <form id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full Name *</label>
+                <input id="name" name="name" type="text" placeholder="e.g., Priya Sharma" required />
+                <span class="error-msg">Please enter your full name.</span>
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone Number *</label>
+                <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" required />
+                <span class="error-msg">Enter a valid 10-digit phone number.</span>
+              </div>
+
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" />
+                <span class="error-msg">Enter a valid email address.</span>
+              </div>
+
+              <div class="field">
+                <label for="age">Patient Age *</label>
+                <input id="age" name="age" type="number" min="0" max="120" placeholder="e.g., 34" required />
+                <span class="error-msg">Enter an age between 0 and 120.</span>
+              </div>
+
+              <div class="field">
+                <label for="department">Department *</label>
+                <select id="department" name="department" required>
+                  <option value="General Medicine">General Medicine</option>
+                  <option value="Child Care">Child Care</option>
+                  <option value="Skin Care">Skin Care</option>
+                  <option value="Heart Care">Heart Care</option>
+                  <option value="Dental Care">Dental Care</option>
+                </select>
+                <span class="error-msg">Please select a department.</span>
+              </div>
+
+              <div class="field">
+                <label for="doctor">Preferred Doctor</label>
+                <input id="doctor" name="doctor" type="text" placeholder="Any available doctor" />
+              </div>
+
+              <div class="field">
+                <label for="date">Preferred Date *</label>
+                <input id="date" name="date" type="date" required />
+                <span class="error-msg">Please choose a date.</span>
+              </div>
+
+              <div class="field">
+                <label for="time">Preferred Time *</label>
+                <input id="time" name="time" type="time" required />
+                <span class="error-msg">Please choose a time.</span>
+              </div>
+
+              <div class="field field-full">
+                <label for="type">Consultation Type</label>
+                <select id="type" name="type">
+                  <option value="in person">In person</option>
+                  <option value="online">Online video consultation</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="problem">Brief Reason for Visit</label>
+                <textarea id="problem" name="problem" placeholder="Symptoms or questions for the doctor (optional)"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Confirm Appointment</button>
+              <button type="reset" class="btn btn-secondary" id="resetBtn">Reset Form</button>
+            </div>
+            <p class="helper-note">
+              Appointments can be cancelled up to 2 hours before. Please bring old medical reports if visiting in person.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Sample City Clinic &bull; Demo redesign project. People and contact details are fictional.
+    </div>
+  </footer>
+
+  <script>
+    const DOCTORS = [
+      { name: "Dr. A. Example", dept: "General Medicine", exp: "14 years", fee: "Rs 500", hours: "Mon–Fri, 9–1", status: "Available today", tone: "ok", bookable: true },
+      { name: "Dr. B. Example", dept: "Child Care", exp: "9 years", fee: "Rs 600", hours: "Mon–Sat, 10–4", status: "Available today", tone: "ok", bookable: true },
+      { name: "Dr. C. Example", dept: "Skin Care", exp: "6 years", fee: "Rs 700", hours: "Tue–Sat, 2–8", status: "Next available tomorrow", tone: "warn", bookable: true },
+      { name: "Dr. D. Example", dept: "Heart Care", exp: "21 years", fee: "Rs 1200", hours: "Mon, Wed, Fri, 11–3", status: "Fully booked this week", tone: "full", bookable: false },
+      { name: "Dr. E. Example", dept: "Dental Care", exp: "11 years", fee: "Rs 500", hours: "Mon–Sat, 9–6", status: "Available today", tone: "ok", bookable: true },
+      { name: "Dr. F. Example", dept: "General Medicine", exp: "4 years", fee: "Rs 400", hours: "Mon–Sat, 3–8", status: "Online only", tone: "warn", bookable: true }
+    ];
+
+    const DEPTS = ["All", "General Medicine", "Child Care", "Skin Care", "Heart Care", "Dental Care"];
+    let activeDept = "All";
+    let forceEmpty = false;
+
+    const grid = document.getElementById("doctorGrid");
+    const filters = document.getElementById("deptFilters");
+    const simulateEmptyBtn = document.getElementById("simulateEmptyBtn");
+
+    function renderFilters() {
+      filters.innerHTML = DEPTS.map(d =>
+        `<button type="button" class="chip" aria-pressed="${d === activeDept}" data-dept="${d}">${d}</button>`
+      ).join("");
+      filters.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDept = btn.dataset.dept;
+          forceEmpty = false;
+          renderFilters();
+          renderDoctors();
+        });
+      });
+    }
+
+    function renderDoctors() {
+      const list = forceEmpty ? [] : DOCTORS.filter(d => activeDept === "All" || d.dept === activeDept);
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No doctors available right now</h3>
+            <p>No specialists match your current filter. Try showing all departments or call 00000 00000 for urgent care.</p>
+            <button type="button" class="btn btn-primary" id="clearFilterBtn">Show All Doctors</button>
+          </div>`;
+        document.getElementById("clearFilterBtn").addEventListener("click", () => {
+          activeDept = "All";
+          forceEmpty = false;
+          renderFilters();
+          renderDoctors();
+        });
+        return;
+      }
+
+      grid.innerHTML = list.map(d => `
+        <article class="doc-card">
+          <div class="doc-top">
+            <div>
+              <h3>${d.name}</h3>
+              <div class="doc-dept">${d.dept} &bull; ${d.exp}</div>
+            </div>
+            <span class="badge badge-${d.tone}">${d.status}</span>
+          </div>
+          <div class="doc-meta">
+            <div><span>Consultation Fee</span><strong>${d.fee}</strong></div>
+            <div><span>Clinic Hours</span><strong>${d.hours}</strong></div>
+          </div>
+          <button type="button" class="btn ${d.bookable ? 'btn-primary' : 'btn-secondary'}"
+            ${d.bookable ? '' : 'disabled'}
+            data-doc="${d.name}" data-dept="${d.dept}" data-status="${d.status}">
+            ${d.bookable ? 'Book Appointment' : 'Fully Booked'}
+          </button>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("button[data-doc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("department").value = btn.dataset.dept;
+          document.getElementById("doctor").value = btn.dataset.doc;
+          if (btn.dataset.status === "Online only") {
+            document.getElementById("type").value = "online";
+          }
+          document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => document.getElementById("name").focus(), 400);
+        });
+      });
+    }
+
+    simulateEmptyBtn.addEventListener("click", () => {
+      forceEmpty = !forceEmpty;
+      simulateEmptyBtn.textContent = forceEmpty ? "Restore Doctors" : 'Toggle "No doctors available"';
+      renderDoctors();
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    function setTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("clinic-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    }
+    const savedTheme = localStorage.getItem("clinic-theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    setTheme(savedTheme);
+    themeToggle.addEventListener("click", () => {
+      setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // Form validation + loading + success states
+    const form = document.getElementById("bookingForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const successBanner = document.getElementById("successBanner");
+
+    function setFieldError(id, hasError) {
+      document.getElementById(id).closest(".field").classList.toggle("has-error", hasError);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      successBanner.hidden = true;
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.replace(/\D/g, "");
+      const email = document.getElementById("email").value.trim();
+      const age = Number(document.getElementById("age").value);
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+
+      const errors = {
+        name: name.length < 2,
+        phone: phone.length < 10,
+        email: email !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+        age: document.getElementById("age").value === "" || age < 0 || age > 120,
+        date: !date,
+        time: !time
+      };
+
+      Object.entries(errors).forEach(([id, invalid]) => setFieldError(id, invalid));
+      if (Object.values(errors).some(Boolean)) return;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="spinner" aria-hidden="true"></span> Booking...`;
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirm Appointment";
+        successBanner.hidden = false;
+        successBanner.innerHTML = `<strong>Appointment requested!</strong> We've received your request for <strong>${name}</strong> on <strong>${date}</strong> at <strong>${time}</strong>. Our front desk will confirm via SMS on ${phone}.`;
+        form.reset();
+        successBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 900);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      form.querySelectorAll(".has-error").forEach(el => el.classList.remove("has-error"));
+      successBanner.hidden = true;
+    });
+
+    renderFilters();
+    renderDoctors();
+  </script>
+</body>
+</html>

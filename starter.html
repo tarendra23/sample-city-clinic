@@ -1,0 +1,144 @@
+  <!DOCTYPE html>
+<!-- Deliberately poor design for the PrasuNova frontend task. The clinic, people and details are made up. -->
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>clinic website</title>
+  <style>
+    body {
+      background: #ffff99;
+      font-family: "Times New Roman";
+      margin: 4px;
+      color: #777;
+      width: 1150px;
+    }
+
+    .top {
+      background: #ff0000;
+      color: #00ff00;
+      text-align: center;
+      padding: 3px;
+    }
+
+    .top h1 {
+      font-size: 22px;
+      font-family: "Comic Sans MS";
+    }
+
+    .menu a {
+      color: #0000ff;
+      background: #00ffff;
+      margin-right: 3px;
+      font-size: 11px;
+    }
+
+    .box {
+      border: 4px dashed purple;
+      padding: 2px;
+      margin: 37px 0 5px 0;
+    }
+
+    .box h2 {
+      color: #ff9900;
+      text-align: right;
+      font-size: 15px;
+    }
+
+    .doc {
+      float: left;
+      width: 270px;
+      border: 1px solid #000;
+      background: #ccffcc;
+      margin: 1px 9px 14px 0;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .doc b {
+      color: #ff66cc;
+    }
+
+    .clear {
+      clear: both;
+    }
+
+    button {
+      background: #999;
+      color: #bbb;
+      border: 3px outset #ccc;
+      font-size: 10px;
+    }
+
+    .big {
+      font-size: 27px;
+      color: #cc00cc;
+    }
+
+    input,
+    select,
+    textarea {
+      margin: 1px;
+      background: #ddd;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top">
+    <h1>WELCOME TO SAMPLE CITY CLINIC!!!</h1>
+    <div class="menu"><a href="#home">home</a><a href="#doctors">doctors</a><a href="#book">appointment</a></div>
+  </div>
+
+  <div class="box" id="home">
+    <h2>About</h2>
+    <p>Sample City Clinic provides general medicine, child care, skin care, heart care and dental care. We are open
+      Monday to Saturday from 9 AM to 8 PM. Emergency care is available 24 hours every day. We have 12 years of
+      experience and 5 departments. Online and in-person consultations are available.</p>
+    <p class="big">Parking is available behind the building</p>
+    <p>Emergency phone: 00000 00000</p>
+    <button>click here</button> <button>click here for emergency</button> <button>submit</button>
+  </div>
+
+  <div class="box" id="doctors">
+    <h2>Doctors List</h2>
+    <div class="doc"><b>Dr. A. Example</b><br>General Medicine<br>14 years<br>Fee Rs 500<br>Mon-Fri 9-1<br>Available
+      today<br><button>book</button></div>
+    <div class="doc"><b>Dr. B. Example</b><br>Child Care<br>9 years<br>Fee Rs 600<br>Mon-Sat 10-4<br>Available
+      today<br><button>book</button></div>
+    <div class="doc"><b>Dr. C. Example</b><br>Skin Care<br>6 years<br>Fee Rs 700<br>Tue-Sat 2-8<br>Next available
+      tomorrow<br><button>book</button></div>
+    <div class="doc"><b>Dr. D. Example</b><br>Heart Care<br>21 years<br>Fee Rs 1200<br>Mon, Wed, Fri 11-3<br>Fully
+      booked this week<br><button>book</button></div>
+    <div class="doc"><b>Dr. E. Example</b><br>Dental Care<br>11 years<br>Fee Rs 500<br>Mon-Sat 9-6<br>Available
+      today<br><button>book</button></div>
+    <div class="doc"><b>Dr. F. Example</b><br>General Medicine<br>4 years<br>Fee Rs 400<br>Mon-Sat 3-8<br>Online
+      only<br><button>book</button></div>
+    <div class="clear"></div>
+  </div>
+
+  <div class="box" id="book">
+    <h2>FORM</h2>
+    name<input> phone<input> email<input> age<input size="3">
+    department<select>
+      <option>General Medicine</option>
+      <option>Child Care</option>
+      <option>Skin Care</option>
+      <option>Heart Care</option>
+      <option>Dental Care</option>
+    </select>
+    doctor<input> date<input> time<input size="5">
+    type<select>
+      <option>in person</option>
+      <option>online</option>
+    </select>
+    problem<textarea rows="1"></textarea>
+    <button type="button">reset</button><button type="button">ok</button>
+    <p style="font-size:9px">Appointments can be cancelled up to 2 hours before. Bring old reports. This form is not for
+      emergencies.</p>
+  </div>
+</body>
+
+</html>
