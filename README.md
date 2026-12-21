@@ -14,4 +14,4 @@ A responsive, patient-first UI redesign for the **Sample City Clinic** internshi
 - `starter.html` — Original starter file kept for side-by-side comparison.
 
 ## Live Demo
-Add your Vercel or Netlify URL here after deployment.
+https://sample-city-clinic.onrender.com
